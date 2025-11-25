@@ -1,0 +1,27 @@
+<%
+    // Admin login durumu
+    Boolean isAdmin = (Boolean) session.getAttribute("isAdmin");
+    if (isAdmin == null) isAdmin = false;
+%>
+
+<header class="hotbar">
+  <div class="hotbar__inner">
+    <a href="products.jsp" class="brand" aria-label="Home">
+      <span class="brand__logo">&#9749;</span>
+      <span class="brand__text">Cafe Web Market</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="products.jsp">Products</a>
+      <% if (isAdmin) { %>
+        <a class="nav__link" href="adminDashboard.jsp">Admin Panel</a>
+        <a class="nav__link" href="adminLogout.jsp">Logout</a>
+      <% } else { %>
+        <a class="nav__link" href="adminLogin.jsp">Admin Login</a>
+      <% } %>
+      <button id="themeToggle" class="toggle" type="button" aria-label="Toggle theme">
+        <span class="toggle__icon" id="themeIcon">🌙</span>
+      </button>
+    </nav>
+  </div>
+</header>
